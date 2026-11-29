@@ -6,6 +6,5 @@ import 'package:injectable/injectable.dart';
 class LogInWithGoogleUseCase {
   LogInWithGoogleUseCase(this._logInWithGoogleRepo);
   LogInWithGoogleRepo _logInWithGoogleRepo;
-  Future<FireBaseResult<bool>> call(ArgumentError) =>
-      _logInWithGoogleRepo.logInWithGoogle();
+  Future<FireBaseResult<bool>> call() => _logInWithGoogleRepo.logInWithGoogle();
 }

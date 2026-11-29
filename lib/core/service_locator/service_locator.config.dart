@@ -22,6 +22,8 @@ import 'package:fit_volt/feature/auth/log_in/domain/repo/repo/log_in_with_google
     as _i98;
 import 'package:fit_volt/feature/auth/log_in/domain/use_case/log_in_with_google_use_case.dart'
     as _i33;
+import 'package:fit_volt/feature/auth/log_in/presentation/view_model/log_in_cubit/cubit/log_in_cubit.dart'
+    as _i523;
 import 'package:fit_volt/feature/auth/sign_up/data/firebase/fire_base_sign_up.dart'
     as _i1003;
 import 'package:fit_volt/feature/auth/sign_up/data/firebase/firebase_sign_up_with_google.dart'
@@ -65,7 +67,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i539.FirebaseSignUpWithGoogle>(
       () => _i539.FirebaseSignUpWithGoogle(),
     );
-    gh.factory<_i98.LogInWithGoogleRepo>(() => _i827.LogInWithGoogleRepoImp());
     gh.factory<_i546.SignUpWithGoogleDataSource>(
       () => _i481.SignUpWithGoogleDataSourceImp(
         firebaseSignUpWithGoogle: gh<_i539.FirebaseSignUpWithGoogle>(),
@@ -80,10 +81,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i640.SignUpDataSourceImp(gh<_i1003.FireBaseSignUp>()),
     );
     gh.factory<_i816.LogInWithGoogleDataSource>(
-      () => _i910.LogInWithGoogleDataSourceImp(),
-    );
-    gh.factory<_i33.LogInWithGoogleUseCase>(
-      () => _i33.LogInWithGoogleUseCase(gh<_i98.LogInWithGoogleRepo>()),
+      () => _i910.LogInWithGoogleDataSourceImp(
+        firebaseLogInWithGoogle: gh<_i48.FirebaseLogInWithGoogle>(),
+      ),
     );
     gh.factory<_i426.SignUpRepo>(
       () => _i913.SignUpRepoImp(gh<_i770.SignUpDataSource>()),
@@ -96,11 +96,22 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i824.SignUpUseCase>(
       () => _i824.SignUpUseCase(gh<_i426.SignUpRepo>()),
     );
+    gh.factory<_i98.LogInWithGoogleRepo>(
+      () => _i827.LogInWithGoogleRepoImp(
+        logInWithGoogleDataSource: gh<_i816.LogInWithGoogleDataSource>(),
+      ),
+    );
     gh.factory<_i222.SignUpCubit>(
       () => _i222.SignUpCubit(
         gh<_i824.SignUpUseCase>(),
         gh<_i182.SignUpWithGoogleUseCase>(),
       ),
+    );
+    gh.factory<_i33.LogInWithGoogleUseCase>(
+      () => _i33.LogInWithGoogleUseCase(gh<_i98.LogInWithGoogleRepo>()),
+    );
+    gh.factory<_i523.LogInCubit>(
+      () => _i523.LogInCubit(gh<_i33.LogInWithGoogleUseCase>()),
     );
     return this;
   }
