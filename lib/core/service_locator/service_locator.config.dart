@@ -10,6 +10,18 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:fit_volt/feature/auth/log_in/data/firebase/firebase_log_in_with_google.dart'
+    as _i48;
+import 'package:fit_volt/feature/auth/log_in/data/repo/data_source/log_in_with_google_data_source_imp.dart'
+    as _i910;
+import 'package:fit_volt/feature/auth/log_in/data/repo/repo/log_in_with_google_repo_imp.dart'
+    as _i827;
+import 'package:fit_volt/feature/auth/log_in/domain/repo/data_source/log_in_with_google_data_source.dart'
+    as _i816;
+import 'package:fit_volt/feature/auth/log_in/domain/repo/repo/log_in_with_google_repo.dart'
+    as _i98;
+import 'package:fit_volt/feature/auth/log_in/domain/use_case/log_in_with_google_use_case.dart'
+    as _i33;
 import 'package:fit_volt/feature/auth/sign_up/data/firebase/fire_base_sign_up.dart'
     as _i1003;
 import 'package:fit_volt/feature/auth/sign_up/data/firebase/firebase_sign_up_with_google.dart'
@@ -46,10 +58,14 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    gh.lazySingleton<_i48.FirebaseLogInWithGoogle>(
+      () => _i48.FirebaseLogInWithGoogle(),
+    );
     gh.lazySingleton<_i1003.FireBaseSignUp>(() => _i1003.FireBaseSignUp());
     gh.lazySingleton<_i539.FirebaseSignUpWithGoogle>(
       () => _i539.FirebaseSignUpWithGoogle(),
     );
+    gh.factory<_i98.LogInWithGoogleRepo>(() => _i827.LogInWithGoogleRepoImp());
     gh.factory<_i546.SignUpWithGoogleDataSource>(
       () => _i481.SignUpWithGoogleDataSourceImp(
         firebaseSignUpWithGoogle: gh<_i539.FirebaseSignUpWithGoogle>(),
@@ -62,6 +78,12 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i770.SignUpDataSource>(
       () => _i640.SignUpDataSourceImp(gh<_i1003.FireBaseSignUp>()),
+    );
+    gh.factory<_i816.LogInWithGoogleDataSource>(
+      () => _i910.LogInWithGoogleDataSourceImp(),
+    );
+    gh.factory<_i33.LogInWithGoogleUseCase>(
+      () => _i33.LogInWithGoogleUseCase(gh<_i98.LogInWithGoogleRepo>()),
     );
     gh.factory<_i426.SignUpRepo>(
       () => _i913.SignUpRepoImp(gh<_i770.SignUpDataSource>()),
