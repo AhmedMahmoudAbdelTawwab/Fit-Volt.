@@ -36,9 +36,9 @@ import 'package:fit_volt/feature/auth/sign_up/data/repo/repo_imp/sign_up_repo_im
     as _i913;
 import 'package:fit_volt/feature/auth/sign_up/data/repo/repo_imp/sign_up_with_google_repo_imp.dart'
     as _i825;
-import 'package:fit_volt/feature/auth/sign_up/domain/repo/data_sourec/sign_up_data_source.dart'
+import 'package:fit_volt/feature/auth/sign_up/domain/repo/data_source/sign_up_data_source.dart'
     as _i770;
-import 'package:fit_volt/feature/auth/sign_up/domain/repo/data_sourec/sign_up_with_google_data_source.dart'
+import 'package:fit_volt/feature/auth/sign_up/domain/repo/data_source/sign_up_with_google_data_source.dart'
     as _i546;
 import 'package:fit_volt/feature/auth/sign_up/domain/repo/repo/sign_up_repo.dart'
     as _i426;
@@ -48,7 +48,7 @@ import 'package:fit_volt/feature/auth/sign_up/domain/use_case/sign_up_use_case.d
     as _i824;
 import 'package:fit_volt/feature/auth/sign_up/domain/use_case/sign_up_with_google_use_case.dart'
     as _i182;
-import 'package:fit_volt/feature/auth/sign_up/presentation/view_model/cubit_create_account/sign_up_cubit.dart'
+import 'package:fit_volt/feature/auth/sign_up/presentation/view_model/cubit_create_account/cubit/sign_up_cubit.dart'
     as _i222;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;

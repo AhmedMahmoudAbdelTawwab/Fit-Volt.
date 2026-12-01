@@ -16,8 +16,8 @@ class FireBaseSignUp {
     try {
       final UserCredential credential = await FirebaseAuth.instance
           .createUserWithEmailAndPassword(email: email, password: password);
-      final db = FirebaseFirestore.instance;
-      final addUser = await db
+      final _fireStoreInstance = FirebaseFirestore.instance;
+      final addUser = await _fireStoreInstance
           .collection("users")
           .withConverter<UserDto>(
             fromFirestore: (snapshot, _) => UserDto.fromJson(snapshot.data()!),
