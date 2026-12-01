@@ -11,19 +11,14 @@ class UserDto {
       email: json["email"] as String,
       id: json["id"] as String,
       name: json["name"] as String,
-      password: json["password"] as String,
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {"email": email, "id": id, "name": name, "password": password};
+    return {"email": email, "id": id, "name": name};
   }
 
   UserEntitty toEntitty() {
-    return UserEntitty(
-      email: email ?? '',
-      name: name ?? '',
-      password: password ?? '',
-    );
+    return UserEntitty(email: email ?? '', name: name ?? '');
   }
 }

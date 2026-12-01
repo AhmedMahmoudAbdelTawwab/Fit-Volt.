@@ -23,7 +23,7 @@ class FireBaseSignUp {
             fromFirestore: (snapshot, _) => UserDto.fromJson(snapshot.data()!),
             toFirestore: (user, _) => user.toJson(),
           );
-      final uid = credential.user!.uid;
+      final String uid = credential.user!.uid;
       UserDto user;
       final docRef = await addUser.doc(uid);
       final snapshot = await docRef.get();
