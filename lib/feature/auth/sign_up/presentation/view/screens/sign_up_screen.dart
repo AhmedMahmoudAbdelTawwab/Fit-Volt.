@@ -208,7 +208,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     ),
                     BlocConsumer<SignUpCubit, SignUpCubitState>(
                       builder: (context, state) {
-                        if (state is SignUpCubitLodaing) {
+                        if (state is SignUpCubitLodaingGoogle) {
                           return CircularProgressIndicator();
                         }
                         return CustomSignUpButtonWidget(
@@ -240,10 +240,39 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         }
                       },
                     ),
-                    CustomSignUpButtonWidget(
-                      onPressed: () {},
-                      data: "Sign up with Facebook",
-                      imageName: AppAssets.facebookImage,
+                    BlocConsumer<SignUpCubit, SignUpCubitState>(
+                      listener: (context, state) {
+                        if (state is SignUpCubitSuccess) {
+                          Navigator.pushNamed(context, AppRoutes.profileSetup);
+                        }
+                        if (state is SignUpCubitError) {
+                          toastification.show(
+                            type: .error,
+                            style: .fillColored,
+                            autoCloseDuration: Duration(seconds: 3),
+                            title: CustomTextWidget(
+                              data: state.messageError,
+                              fontSize: 12,
+                            ),
+                            direction: TextDirection.ltr,
+                            animationDuration: const Duration(
+                              milliseconds: 500,
+                            ),
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        if (state is SignUpCubitLodaingFacebook) {
+                          return CircularProgressIndicator();
+                        }
+                        return CustomSignUpButtonWidget(
+                          onPressed: () {
+                            context.read<SignUpCubit>().signUpWithFacebook();
+                          },
+                          data: "Sign up with Facebook",
+                          imageName: AppAssets.facebookImage,
+                        );
+                      },
                     ),
 
                     Text.rich(
