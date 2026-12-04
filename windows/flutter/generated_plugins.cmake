@@ -3,13 +3,11 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
-  app_links
-  desktop_webview_window
+  facebook_auth_desktop
   firebase_core
   cloud_firestore
   firebase_auth
-  url_launcher_windows
-  window_to_front
+  flutter_secure_storage_windows
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

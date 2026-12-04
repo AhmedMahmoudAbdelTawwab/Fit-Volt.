@@ -1,7 +1,6 @@
-import 'dart:io';
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fit_volt/core/constant/on_exception_method.dart';
 import 'package:fit_volt/core/network/fire_base_result.dart';
 import 'package:fit_volt/feature/auth/sign_up/data/model/user_dto.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -52,15 +51,9 @@ class FirebaseSignUpWithGoogle {
         }
         return FireBaseSuccess<UserDto>(user);
       }
-    } on SocketException {
-      return FireBaseError<UserDto>("No internet please try again latter");
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) {
-        return FireBaseError<UserDto>("Canceled");
-      }
-      return FireBaseError<UserDto>("Google Sign-In failed");
     } catch (e) {
-      return FireBaseError<UserDto>("Uknown error please try again latter");
+      final message = FirebaseErrorHandler.getMessage(e);
+      return FireBaseError<UserDto>(message);
     }
   }
 }

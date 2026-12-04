@@ -1,6 +1,5 @@
 class UserEntitty {
-  UserEntitty({this.name = '', this.email = '', this.password = ''});
+  UserEntitty({this.name = '', this.email = ''});
   final String name;
   final String email;
-  final String password;
 }

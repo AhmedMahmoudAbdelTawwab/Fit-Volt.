@@ -6,6 +6,10 @@ final class SignUpCubitInitial extends SignUpCubitState {}
 
 final class SignUpCubitLodaing extends SignUpCubitState {}
 
+final class SignUpCubitLodaingFacebook extends SignUpCubitState {}
+
+final class SignUpCubitLodaingGoogle extends SignUpCubitState {}
+
 final class SignUpCubitSuccess extends SignUpCubitState {
   SignUpCubitSuccess({required this.userEntitty});
   final UserEntitty userEntitty;
