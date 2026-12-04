@@ -13,7 +13,7 @@ class FirebaseErrorHandler {
     }
 
     if (error is PlatformException) {
-      return _googleSignIn(error.code);
+      return _platform(error.code);
     }
 
     return 'Something went wrong. Please try again.';
@@ -122,20 +122,40 @@ class FirebaseErrorHandler {
     }
   }
 
-  static String _googleSignIn(String code) {
-    switch (code) {
-      case 'sign_in_canceled':
-        return 'Sign-in was cancelled.';
+  static String _platform(String code) {
+    switch (code.toLowerCase()) {
+      case 'cancelled':
+      case 'user_cancelled':
+        return 'Facebook sign-in was cancelled.';
+      case 'operation_in_progress':
+        return 'Sign-in is already in progress. Please wait.';
       case 'network_error':
-        return 'No internet connection.';
+      case 'connection_failure':
+        return 'No internet connection. Check your network and try again.';
+      case 'server_error':
+      case 'graphresponseerror':
+        return 'Facebook is having trouble right now. Please try again later.';
+      case 'invalid_token':
+      case 'access_token_expired':
+        return 'Your Facebook session expired. Please sign in again.';
+      case 'missing_permissions':
+      case 'permissions_declined':
+        return 'Please allow Facebook permissions to continue.';
+      case 'failed':
+      case 'facebook_login_failed':
+        return 'Could not sign in with Facebook. Please try again.';
+
+      case 'sign_in_canceled':
+        return 'Google sign-in was cancelled.';
       case 'sign_in_failed':
-        return 'Google sign-in failed. Please try again.';
+        return 'Could not sign in with Google. Please try again.';
       case 'sign_in_required':
         return 'Please sign in with your Google account.';
       case 'popup_closed':
         return 'The sign-in window was closed.';
+
       default:
-        return 'Google sign-in error. Please try again.';
+        return 'Sign-in failed. Please try again.';
     }
   }
 }

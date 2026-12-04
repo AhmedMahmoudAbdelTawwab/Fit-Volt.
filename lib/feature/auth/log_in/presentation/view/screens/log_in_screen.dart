@@ -103,10 +103,39 @@ class _LogInScreenState extends State<LogInScreen> {
                         );
                       },
                     ),
-                    CustomLogInButtonWidget(
-                      onPressed: () {},
-                      data: "Continue with Facebook",
-                      imageName: AppAssets.facebookImage,
+                    BlocConsumer<LogInCubit, LogInState>(
+                      listener: (context, state) {
+                        if (state is LogInSuccess) {
+                          Navigator.pushNamed(context, AppRoutes.profileSetup);
+                        }
+                        if (state is LogInError) {
+                          toastification.show(
+                            type: .error,
+                            style: .fillColored,
+                            autoCloseDuration: Duration(seconds: 3),
+                            title: CustomTextWidget(
+                              data: state.errorMessage,
+                              fontSize: 12,
+                            ),
+                            direction: TextDirection.ltr,
+                            animationDuration: const Duration(
+                              milliseconds: 500,
+                            ),
+                          );
+                        }
+                      },
+                      builder: (context, state) {
+                        if (state is LogInLoading) {
+                          return CircularProgressIndicator();
+                        }
+                        return CustomLogInButtonWidget(
+                          onPressed: () {
+                            context.read<LogInCubit>().logInWithFacebook();
+                          },
+                          data: "Continue with Facebook",
+                          imageName: AppAssets.facebookImage,
+                        );
+                      },
                     ),
                   ],
                 ),

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:fit_volt/core/constant/on_exception_method.dart';
 import 'package:fit_volt/core/network/fire_base_result.dart';
 import 'package:fit_volt/feature/auth/sign_up/data/model/user_dto.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -50,7 +51,8 @@ class FirebaseSignUpWithFacevook {
         return FireBaseError<UserDto>("error in login with facebook");
       }
     } catch (e) {
-      return FireBaseError<UserDto>(e.toString());
+      String message = FirebaseErrorHandler.getMessage(e);
+      return FireBaseError<UserDto>(message);
     }
   }
 }
