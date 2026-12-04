@@ -73,6 +73,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.2"
+  bouncy_dots_loader:
+    dependency: "direct main"
+    description:
+      name: bouncy_dots_loader
+      sha256: "2fd25e408828091d9ed15b06554417479bd479342ad7cc6abf21a22a8e8fd420"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.1+7"
   build:
     dependency: transitive
     description:

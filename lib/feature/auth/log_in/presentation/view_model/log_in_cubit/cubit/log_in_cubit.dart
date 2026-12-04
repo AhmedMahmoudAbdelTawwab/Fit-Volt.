@@ -14,27 +14,27 @@ class LogInCubit extends Cubit<LogInState> {
   LogInWithGoogleUseCase _logInWithGoogleUseCase;
   Future<void> logInWithGoogle() async {
     final result = await _logInWithGoogleUseCase.call();
-    emit(LogInLoading());
+    emit(LogInWithGoogleLoading());
     switch (result) {
       case FireBaseSuccess<bool>():
         final signedUser = result.data;
 
         emit(LogInSuccess(signedUser));
       case FireBaseError<bool>():
-        emit(LogInError(result.message));
+        emit(LogInWithGoogleError(result.message));
     }
   }
 
   LogInWithFacebookUseCase _logInWithFacebookUseCase;
   Future<void> logInWithFacebook() async {
     final result = await _logInWithFacebookUseCase.call();
-    emit(LogInLoading());
+    emit(LogInWithFacebookLoading());
     switch (result) {
       case FireBaseSuccess<bool>():
         final signedUser = result.data;
         emit(LogInSuccess(signedUser));
       case FireBaseError<bool>():
-        emit(LogInError(result.message));
+        emit(LogInWithFacebookError(result.message));
     }
   }
 }

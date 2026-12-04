@@ -74,7 +74,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         if (state is LogInSuccess) {
                           Navigator.pushNamed(context, AppRoutes.profileSetup);
                         }
-                        if (state is LogInError) {
+                        if (state is LogInWithGoogleError) {
                           toastification.show(
                             type: .error,
                             style: .fillColored,
@@ -91,8 +91,8 @@ class _LogInScreenState extends State<LogInScreen> {
                         }
                       },
                       builder: (context, state) {
-                        if (state is LogInLoading) {
-                          return CircularProgressIndicator();
+                        if (state is LogInWithGoogleLoading) {
+                          return SizedBox.shrink();
                         }
                         return CustomLogInButtonWidget(
                           onPressed: () {
@@ -108,7 +108,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         if (state is LogInSuccess) {
                           Navigator.pushNamed(context, AppRoutes.profileSetup);
                         }
-                        if (state is LogInError) {
+                        if (state is LogInWithFacebookError) {
                           toastification.show(
                             type: .error,
                             style: .fillColored,
@@ -125,8 +125,8 @@ class _LogInScreenState extends State<LogInScreen> {
                         }
                       },
                       builder: (context, state) {
-                        if (state is LogInLoading) {
-                          return CircularProgressIndicator();
+                        if (state is LogInWithFacebookLoading) {
+                          return SizedBox.shrink();
                         }
                         return CustomLogInButtonWidget(
                           onPressed: () {
